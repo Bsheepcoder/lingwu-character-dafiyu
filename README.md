@@ -40,12 +40,12 @@ npm run pack:validate -- dafiyu-1.1.0.petpkg --strict
 
 ## 远程更新
 
-仓库 `main` 根目录同时提交 `dafiyu.update.json` 与对应 `.petpkg`：内置角色与 `.petpkg` 都走 jsDelivr 镜像读取/下载（GitHub raw 在主清单与大文件上存在超时；镜像内容仍来自本仓库 `main`）。
+仓库 `main` 根目录同时提交 `dafiyu.update.json` 与对应 `.petpkg`：内置角色从 raw 读取更新清单；`.petpkg` 固定到 jsDelivr 的某个提交地址下载（GitHub raw 对 4MB+ 文件不稳定）。
 
 `states.json` 的 `update.url` 指向：
 
 ```
-https://cdn.jsdelivr.net/gh/Bsheepcoder/lingwu-character-dafiyu@latest/dafiyu.update.json
+https://raw.githubusercontent.com/Bsheepcoder/lingwu-character-dafiyu/main/dafiyu.update.json
 ```
 
 更新清单格式为 `homeport-update/1`。发布约定：
