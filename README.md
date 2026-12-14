@@ -40,7 +40,7 @@ npm run pack:validate -- dafiyu-1.1.0.petpkg --strict
 
 ## 远程更新
 
-仓库 `main` 根目录同时提交 `dafiyu.update.json` 与对应 `.petpkg`，内置角色用 raw 地址检查/下载，避免依赖 GitHub Releases 页面重定向。
+仓库 `main` 根目录同时提交 `dafiyu.update.json` 与对应 `.petpkg`：内置角色从 raw 读取清单，`.petpkg` 走 jsDelivr 镜像下载（GitHub raw 对 4MB+ 文件在某些网络下会超时）。
 
 `states.json` 的 `update.url` 指向：
 
