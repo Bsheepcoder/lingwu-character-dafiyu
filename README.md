@@ -40,10 +40,12 @@ npm run pack:validate -- dafiyu-1.1.0.petpkg --strict
 
 ## 远程更新
 
+仓库 `main` 根目录同时提交 `dafiyu.update.json` 与对应 `.petpkg`，内置角色用 raw 地址检查/下载，避免依赖 GitHub Releases 页面重定向。
+
 `states.json` 的 `update.url` 指向：
 
 ```
-https://github.com/Bsheepcoder/lingwu-character-dafiyu/releases/latest/download/dafiyu.update.json
+https://raw.githubusercontent.com/Bsheepcoder/lingwu-character-dafiyu/main/dafiyu.update.json
 ```
 
 更新清单格式为 `homeport-update/1`。发布约定：
