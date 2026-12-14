@@ -35,7 +35,7 @@ jobs:
           mkdir -p dist
           zip -r -X -q "dist/dafiyu-${VERSION}.petpkg" \
             states.json LICENSE-ZH.txt LICENSE-EN.txt \
-            portrait.png three-view.png idle resting feedback
+            portrait.png three-view.png idle resting working feedback
           node scripts/make-update-manifest.mjs "$VERSION" "$GITHUB_REF_NAME"
 
       - name: 发布 Release

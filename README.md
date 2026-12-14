@@ -7,7 +7,7 @@
 | 项 | 值 |
 |---|---|
 | id | `dafiyu` |
-| 当前版本 | `1.0.0` |
+| 当前版本 | `1.1.0` |
 | 清单 | `states.json`（`homeport-pack/2`） |
 | 许可 | CC BY-NC 4.0（禁止商用，须署名） |
 
@@ -17,7 +17,8 @@
 states.json        homeport-pack/2 清单（id / version / update.url / states）
 idle/              待机动作
 resting/           休息动作
-feedback/          反馈动作
+working/          工作动作（放大镜）
+feedback/          反馈动作（跳跳举手）
 portrait.png       面板头像
 three-view.png     三视图母图
 LICENSE-ZH.txt     中文授权说明
@@ -34,7 +35,7 @@ scripts/           发布辅助脚本
 也可以用灵坞自带的校验器检查（在灵坞主仓库里运行）：
 
 ```bash
-npm run pack:validate -- dafiyu-1.0.0.petpkg --strict
+npm run pack:validate -- dafiyu-1.1.0.petpkg --strict
 ```
 
 ## 远程更新
@@ -55,9 +56,9 @@ https://github.com/Bsheepcoder/lingwu-character-dafiyu/releases/latest/download/
 
 ```bash
 mkdir -p dist
-zip -r -X -q dist/dafiyu-1.0.0.petpkg states.json LICENSE-ZH.txt LICENSE-EN.txt \
-  portrait.png three-view.png idle resting feedback
-node scripts/make-update-manifest.mjs 1.0.0 pack-dafiyu-v1.0.0 "更新说明"
+zip -r -X -q dist/dafiyu-1.1.0.petpkg states.json LICENSE-ZH.txt LICENSE-EN.txt \
+  portrait.png three-view.png idle resting working feedback
+node scripts/make-update-manifest.mjs 1.1.0 pack-dafiyu-v1.1.0 "放大镜移入工作动作"
 ```
 
 ## 许可
