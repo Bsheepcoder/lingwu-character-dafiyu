@@ -8,7 +8,7 @@
     "「放大镜」移入工作动作；反馈场景保留「跳跳举手」。"
   ],
   "asset": {
-    "url": "https://cdn.jsdelivr.net/gh/Bsheepcoder/lingwu-character-dafiyu@latest/dafiyu-1.1.0.petpkg",
+    "url": "https://cdn.jsdelivr.net/gh/Bsheepcoder/lingwu-character-dafiyu@38b25abfee1e51d8b8b5d9fa5f1b90198e8eee30/dafiyu-1.1.0.petpkg",
     "size": 4799967,
     "sha256": "b54ee8ecd9304e2f55b65d95a9a66acc34c21143ec36dda4a7252bb1ae7163ae"
   }
