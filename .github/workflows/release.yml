@@ -1,0 +1,48 @@
+name: Release character pack
+
+on:
+  push:
+    tags: ["pack-dafiyu-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 版本必须与 tag 一致
+        shell: bash
+        run: |
+          PKG=$(node -p "require('./states.json').version")
+          TAG="${GITHUB_REF_NAME#pack-dafiyu-v}"
+          echo "states.json=$PKG  tag=$TAG"
+          if [ "$PKG" != "$TAG" ]; then
+            echo "::error::states.json 的 version ($PKG) 与 tag ($TAG) 不一致，先改版本再打 tag"
+            exit 1
+          fi
+
+      - name: 打包 .petpkg 与更新清单
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./states.json').version")
+          mkdir -p dist
+          zip -r -X -q "dist/dafiyu-${VERSION}.petpkg" \
+            states.json LICENSE-ZH.txt LICENSE-EN.txt \
+            portrait.png three-view.png idle resting feedback
+          node scripts/make-update-manifest.mjs "$VERSION" "$GITHUB_REF_NAME"
+
+      - name: 发布 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/dafiyu-*.petpkg
+            dist/dafiyu.update.json
+          body_path: dist/release-notes.md
+          fail_on_unmatched_files: true
