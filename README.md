@@ -45,7 +45,7 @@ npm run pack:validate -- dafiyu-1.1.0.petpkg --strict
 `states.json` 的 `update.url` 指向：
 
 ```
-https://raw.githubusercontent.com/Bsheepcoder/lingwu-character-dafiyu/main/dafiyu.update.json
+https://raw.githubusercontent.com/Bsheepcoder/lingwu-character-dafiyu/main/dafiyu.update.latest.json
 ```
 
 更新清单格式为 `homeport-update/1`。发布约定：
